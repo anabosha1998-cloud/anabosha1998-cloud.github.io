@@ -73,8 +73,8 @@ def build(recipes):
     for slug in order:
         items = sorted(by_section[slug], key=lambda r: r["t"])
         links = "\n".join(
-            '        <li><a href="%sr/%s/">%s<span aria-hidden="true">%s</span></a></li>'
-            % (SITE, r["id"], esc(r["t"]), r.get("e", "")) for r in items)
+            '        <li><a href="%sr/%s/"><span aria-hidden="true">%s</span>%s</a></li>'
+            % (SITE, r["id"], r.get("e", ""), esc(r["t"])) for r in items)
         index_blocks.append(
             '      <section class="block" id="%s">\n'
             '        <h3>%s <small>%s وصفة</small></h3>\n'
@@ -147,7 +147,7 @@ h2 small{{color:#e6cfae;font-weight:400;font-size:.85rem}}
 @media(min-width:560px){{.recipes{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media(min-width:860px){{.recipes{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
 .recipes li{{min-width:0}}
-.recipes a{{display:flex;justify-content:space-between;gap:6px;text-decoration:none;color:var(--ink2);
+.recipes a{{display:flex;align-items:baseline;justify-content:flex-start;gap:7px;text-decoration:none;color:var(--ink2);
   padding:5px 6px;border-radius:8px;font-size:.95rem}}
 .recipes a:hover,.recipes a:focus-visible{{background:rgba(255,223,152,.35);color:var(--ink);outline:none}}
 .recipes a span{{opacity:.85}}
