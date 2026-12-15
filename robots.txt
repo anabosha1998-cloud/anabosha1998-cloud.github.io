@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anabosha1998-cloud.github.io/akl-el-naharda/sitemap.xml
