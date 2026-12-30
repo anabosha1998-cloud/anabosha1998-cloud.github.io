@@ -82,7 +82,10 @@ def build(recipes):
             % (slug, esc(items[0]["cname"]), ar(len(items)), links))
     index_html = "\n".join(index_blocks)
 
+    names = [by_section[s][0]["cname"] for s in order]
+    section_names = "، ".join(names[:-1]) + "، و" + names[-1] if len(names) > 1 else (names[0] if names else "")
     return TEMPLATE.format(total=ar(total), sections=ar(len(order)), site=SITE, base=BASE,
+                           section_names=section_names,
                            sections_html=sections_html, tools_html=tools_html,
                            index_html=index_html)
 
@@ -92,8 +95,8 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ناكل إيه النهاردة — فهرس الموقع: {total} وصفة بيتية بالمقادير والخطوات</title>
-<meta name="description" content="فهرس كامل لموقع ناكل إيه النهاردة: {total} وصفة بيتية مصرية وعربية وعالمية بالمقادير والخطوات، مقسّمة على {sections} أقسام، مع أدوات المطبخ وجدول الأسبوع وبدائل المكوّنات.">
+<title>حلة وملح — فهرس الموقع: {total} وصفة بيتية بالمقادير والخطوات</title>
+<meta name="description" content="فهرس كامل لموقع حلة وملح: {total} وصفة بيتية مصرية وعربية وعالمية بالمقادير والخطوات، مقسّمة على {sections} أقسام، مع أدوات المطبخ وجدول الأسبوع وبدائل المكوّنات.">
 <meta name="theme-color" content="#264e41">
 <link rel="icon" href="{site}assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{base}/">
@@ -101,7 +104,7 @@ TEMPLATE = """<!doctype html>
 <meta name='google-site-verification' content='pdsacklz_A4wR9L33UvzSPpd2j9OyHGYPALBalE1VmM' />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4461620253855824" crossorigin="anonymous"></script>
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"WebSite","name":"ناكل إيه النهاردة","url":"{base}/","inLanguage":"ar","description":"فهرس موقع ناكل إيه النهاردة: {total} وصفة بيتية بالمقادير والخطوات.","publisher":{{"@type":"Organization","name":"ناكل إيه النهاردة","url":"{site}"}}}}
+{{"@context":"https://schema.org","@type":"WebSite","name":"حلة وملح","url":"{base}/","inLanguage":"ar","description":"فهرس موقع حلة وملح: {total} وصفة بيتية بالمقادير والخطوات.","publisher":{{"@type":"Organization","name":"حلة وملح","url":"{site}"}}}}
 </script>
 <style>
 :root{{
@@ -164,7 +167,7 @@ footer.site .copy{{display:block;margin-top:8px;color:#e6cfae;font-size:.82rem}}
 <div class="wrap">
 
 <header class="top">
-  <a class="brand" href="./" aria-label="ناكل إيه النهاردة">
+  <a class="brand" href="./" aria-label="حلة وملح">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-hidden="true">
         <circle cx="24" cy="24" r="23" fill="#FFF3E2"/>
@@ -175,14 +178,14 @@ footer.site .copy{{display:block;margin-top:8px;color:#e6cfae;font-size:.82rem}}
         <path d="M31 12c-2.5 2-2.8 4.6-.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>
     </span>
-    <span class="brand-text"><b>ناكل إيه</b><i>النهاردة</i></span>
+    <span class="brand-text"><b>حلة</b><i>وملح</i></span>
   </a>
 </header>
 
 <main>
   <section class="signboard">
     <h1>فهرس الموقع: {total} وصفة بيتية</h1>
-    <p>كل وصفة في «ناكل إيه النهاردة» موجودة هنا بلينك مباشر، مقسّمة على {sections} أقسام: مصري وحلو مصري وسناكس وفرنسي وإيطالي ولبناني وعراقي وسعودي وأكلات تراثية. المقادير مظبوطة والخطوات خطوة بخطوة، والموقع مجاني ومن غير تسجيل.</p>
+    <p>كل وصفة في «حلة وملح» موجودة هنا بلينك مباشر، مقسّمة على {sections} أقسام: {section_names}. المقادير مظبوطة والخطوات خطوة بخطوة، والموقع مجاني ومن غير تسجيل.</p>
   </section>
 
   <h2>الأقسام</h2>
@@ -208,7 +211,7 @@ footer.site .copy{{display:block;margin-top:8px;color:#e6cfae;font-size:.82rem}}
   <a href="./privacy.html">سياسة الخصوصية</a>
   <a href="./contact.html">تواصل معنا</a>
   <a href="{site}advertise/">أعلن عندنا</a>
-  <span class="copy">© 2026 ناكل إيه النهاردة — كل الحقوق محفوظة</span>
+  <span class="copy">© 2026 حلة وملح — كل الحقوق محفوظة</span>
 </footer>
 
 </div>
