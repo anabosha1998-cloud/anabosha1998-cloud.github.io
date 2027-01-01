@@ -97,6 +97,15 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حلة وملح — فهرس الموقع: {total} وصفة بيتية بالمقادير والخطوات</title>
 <meta name="description" content="فهرس كامل لموقع حلة وملح: {total} وصفة بيتية مصرية وعربية وعالمية بالمقادير والخطوات، مقسّمة على {sections} أقسام، مع أدوات المطبخ وجدول الأسبوع وبدائل المكوّنات.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حلة وملح">
+<meta property="og:title" content="حلة وملح — فهرس الموقع: {total} وصفة بيتية بالمقادير والخطوات">
+<meta property="og:description" content="فهرس كامل لموقع حلة وملح: {total} وصفة بيتية مصرية وعربية وعالمية بالمقادير والخطوات، مقسّمة على {sections} أقسام.">
+<meta property="og:url" content="{base}/">
+<meta property="og:image" content="{site}assets/img/hero.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#264e41">
 <link rel="icon" href="{site}assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{base}/">
@@ -211,7 +220,7 @@ footer.site .copy{{display:block;margin-top:8px;color:#e6cfae;font-size:.82rem}}
   <a href="./privacy.html">سياسة الخصوصية</a>
   <a href="./contact.html">تواصل معنا</a>
   <a href="{site}advertise/">أعلن عندنا</a>
-  <span class="copy">© 2026 حلة وملح — كل الحقوق محفوظة</span>
+  <span class="copy">© 2027 حلة وملح — كل الحقوق محفوظة</span>
 </footer>
 
 </div>
